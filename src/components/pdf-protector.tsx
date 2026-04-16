@@ -163,264 +163,296 @@ export function PdfProtector() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
-      <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)] shadow-sm">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            PDF Password Protector
-          </div>
-          <div className="space-y-4">
-            <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-tight font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              Lock multiple PDFs in one pass without giving up a clean workflow.
-            </h1>
-            <p className="max-w-2xl text-base leading-7 text-[var(--muted-foreground)] sm:text-lg">
-              Queue a batch of PDFs, set one password, choose the viewing policy,
-              and download a ZIP of protected files with copying disabled.
-            </p>
-          </div>
+    <div className="mx-auto w-full max-w-screen-xl px-4 py-6">
+      <header className="mb-6 space-y-4">
+        <div className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs text-muted-foreground">
+          <ShieldCheck className="size-3.5" />
+          PDF Password Protector
         </div>
+        <div className="space-y-3">
+          <h1 className="max-w-3xl text-2xl font-semibold leading-relaxed md:text-4xl">
+            Protect multiple PDFs with one password and clean, mobile-first controls.
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            Upload a batch, choose the permission level, and download a ZIP with
+            every file protected and content copying disabled.
+          </p>
+        </div>
+      </header>
 
-        <Card className="overflow-hidden border-0 bg-[linear-gradient(135deg,rgba(13,148,136,0.18),rgba(14,116,144,0.04))]">
-          <CardContent className="flex h-full flex-col justify-between gap-6 p-6">
-            <div className="space-y-2">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-                Batch defaults
+      <main className="space-y-6">
+        <Card className="rounded-2xl shadow-sm">
+          <CardContent className="grid gap-4 p-4 md:grid-cols-3 md:p-6">
+            <div className="rounded-2xl border bg-background p-4">
+              <h2 className="text-lg font-medium">View only</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Opens with the password but blocks printing, copying, and editing.
               </p>
-              <h2 className="text-2xl font-semibold text-slate-950">
-                One password, one permission preset, one ZIP download.
-              </h2>
             </div>
-            <div className="grid gap-3 text-sm text-slate-700">
-              <div className="rounded-2xl bg-white/80 p-4 shadow-sm">
-                View only blocks printing, copying, and editing.
-              </div>
-              <div className="rounded-2xl bg-white/80 p-4 shadow-sm">
-                Print disabled keeps printing off but still allows editing.
-              </div>
-              <div className="rounded-2xl bg-white/80 p-4 shadow-sm">
-                Print enabled allows printing while copy remains blocked.
-              </div>
+            <div className="rounded-2xl border bg-background p-4">
+              <h2 className="text-lg font-medium">Print disabled</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Keeps printing and content extraction off while still allowing edits.
+              </p>
             </div>
-          </CardContent>
-        </Card>
-      </section>
-
-      <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <Card>
-          <CardHeader>
-            <CardTitle>Upload PDFs</CardTitle>
-            <CardDescription>
-              Drop multiple files here or browse your machine. The batch can hold up
-              to {MAX_FILES} PDFs.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <button
-              type="button"
-              onClick={() => inputRef.current?.click()}
-              onDragOver={(event) => {
-                event.preventDefault();
-                setDragActive(true);
-              }}
-              onDragLeave={() => setDragActive(false)}
-              onDrop={(event) => {
-                event.preventDefault();
-                setDragActive(false);
-                addFiles(Array.from(event.dataTransfer.files));
-              }}
-              className={cn(
-                "group flex min-h-56 w-full flex-col items-center justify-center rounded-[2rem] border border-dashed px-6 text-center transition",
-                dragActive
-                  ? "border-[var(--accent)] bg-[var(--surface-strong)]"
-                  : "border-[color:var(--border)] bg-[var(--surface-muted)] hover:border-[var(--accent)] hover:bg-[var(--surface-strong)]",
-              )}
-            >
-              <div className="mb-4 rounded-full bg-white p-4 shadow-sm">
-                <Upload className="h-6 w-6 text-[var(--accent)]" />
-              </div>
-              <div className="space-y-2">
-                <p className="text-lg font-semibold text-slate-950">
-                  Drag PDFs here
-                </p>
-                <p className="text-sm text-[var(--muted-foreground)]">
-                  or click to browse and add multiple files at once.
-                </p>
-              </div>
-            </button>
-            <input
-              ref={inputRef}
-              type="file"
-              accept="application/pdf,.pdf"
-              multiple
-              className="hidden"
-              onChange={(event) => {
-                addFiles(Array.from(event.target.files ?? []));
-                event.target.value = "";
-              }}
-            />
-
-            <div className="rounded-3xl border border-[color:var(--border)] bg-white/70 p-4">
-              <div className="flex items-center justify-between gap-4 border-b border-[color:var(--border)] pb-3">
-                <div>
-                  <p className="text-sm font-semibold text-slate-950">
-                    Batch queue
-                  </p>
-                  <p className="text-sm text-[var(--muted-foreground)]">
-                    {files.length} file{files.length === 1 ? "" : "s"} selected
-                  </p>
-                </div>
-                <div className="text-right text-sm text-[var(--muted-foreground)]">
-                  <p>Total size</p>
-                  <p className="font-semibold text-slate-950">{formatBytes(totalSize)}</p>
-                </div>
-              </div>
-
-              {files.length === 0 ? (
-                <div className="flex min-h-44 flex-col items-center justify-center gap-2 text-center">
-                  <FileText className="h-7 w-7 text-[var(--muted-foreground)]" />
-                  <p className="text-sm font-medium text-slate-900">
-                    No PDFs queued yet
-                  </p>
-                  <p className="max-w-sm text-sm text-[var(--muted-foreground)]">
-                    Add your files first, then choose the password and permissions on
-                    the right.
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-4 space-y-3">
-                  {files.map((file) => (
-                    <div
-                      key={`${file.name}-${file.lastModified}-${file.size}`}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-[color:var(--border)] bg-white px-4 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-950">
-                          {file.name}
-                        </p>
-                        <p className="text-sm text-[var(--muted-foreground)]">
-                          {formatBytes(file.size)}
-                        </p>
-                      </div>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        className="h-9 w-9 rounded-full p-0"
-                        onClick={() => removeFile(file)}
-                        aria-label={`Remove ${file.name}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
+            <div className="rounded-2xl border bg-background p-4">
+              <h2 className="text-lg font-medium">Print enabled</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Allows printing while keeping editing and content extraction blocked.
+              </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Protection settings</CardTitle>
-            <CardDescription>
-              The same password and permissions will be applied across the whole
-              batch.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Enter password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm password</Label>
-                <Input
-                  id="confirmPassword"
-                  type="password"
-                  placeholder="Re-enter password"
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <Label>Permission preset</Label>
-              <RadioGroup
-                value={permissionPreset}
-                onValueChange={(value) =>
-                  setPermissionPreset(value as PermissionPreset)
-                }
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-6"
+        >
+          <Card className="rounded-2xl shadow-sm">
+            <CardHeader>
+              <CardTitle>Upload PDFs</CardTitle>
+              <CardDescription>
+                Add up to {MAX_FILES} PDFs. On mobile and desktop the same batch
+                settings will apply to every file.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <button
+                type="button"
+                onClick={() => inputRef.current?.click()}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  setDragActive(true);
+                }}
+                onDragLeave={() => setDragActive(false)}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setDragActive(false);
+                  addFiles(Array.from(event.dataTransfer.files));
+                }}
+                className={cn(
+                  "flex min-h-56 w-full flex-col items-center justify-center rounded-2xl border border-dashed px-4 text-center transition-all duration-200 ease-in-out",
+                  dragActive
+                    ? "border-primary bg-muted"
+                    : "border-border bg-card hover:border-primary hover:bg-muted",
+                )}
               >
-                {Object.entries(permissionPresetMeta).map(([value, meta]) => (
-                  <label
-                    key={value}
-                    className={cn(
-                      "flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition",
-                      permissionPreset === value
-                        ? "border-[var(--accent)] bg-[var(--surface-strong)]"
-                        : "border-[color:var(--border)] bg-white hover:border-[var(--accent)]",
-                    )}
+                <div className="mb-4 rounded-full border bg-background p-4">
+                  <Upload className="size-6 text-primary" />
+                </div>
+                <div className="space-y-2">
+                  <p className="text-lg font-medium">Drag PDFs here</p>
+                  <p className="text-sm text-muted-foreground">
+                    Or tap to browse and add multiple files at once.
+                  </p>
+                </div>
+              </button>
+              <input
+                ref={inputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                multiple
+                className="hidden"
+                onChange={(event) => {
+                  addFiles(Array.from(event.target.files ?? []));
+                  event.target.value = "";
+                }}
+              />
+
+              <div className="rounded-2xl border bg-background p-4">
+                <div className="flex items-center justify-between gap-4 border-b pb-3">
+                  <div>
+                    <p className="text-sm font-medium">Batch queue</p>
+                    <p className="text-sm text-muted-foreground">
+                      {files.length} file{files.length === 1 ? "" : "s"} selected
+                    </p>
+                  </div>
+                  <div className="text-right text-sm text-muted-foreground">
+                    <p>Total size</p>
+                    <p className="font-medium text-foreground">
+                      {formatBytes(totalSize)}
+                    </p>
+                  </div>
+                </div>
+
+                {files.length === 0 ? (
+                  <div className="flex min-h-44 flex-col items-center justify-center gap-2 text-center">
+                    <FileText className="size-7 text-muted-foreground" />
+                    <p className="text-sm font-medium">No PDFs queued yet</p>
+                    <p className="max-w-sm text-sm text-muted-foreground">
+                      Add your files first, then choose the password and permission
+                      preset on the right.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-4 space-y-3">
+                    {files.map((file) => (
+                      <div
+                        key={`${file.name}-${file.lastModified}-${file.size}`}
+                        className="flex items-center justify-between gap-4 rounded-2xl border bg-card px-4 py-3"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">{file.name}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {formatBytes(file.size)}
+                          </p>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="rounded-full"
+                          onClick={() => removeFile(file)}
+                          aria-label={`Remove ${file.name}`}
+                        >
+                          <Trash2 className="size-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="space-y-6">
+            <Card className="rounded-2xl shadow-sm">
+              <CardHeader>
+                <CardTitle>Protection settings</CardTitle>
+                <CardDescription>
+                  Use one password and one permission preset for the whole batch.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="password">Password</Label>
+                    <Input
+                      id="password"
+                      type="password"
+                      placeholder="Enter password"
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      This password will be applied to every selected PDF.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="confirmPassword">Confirm password</Label>
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      placeholder="Re-enter password"
+                      value={confirmPassword}
+                      onChange={(event) => setConfirmPassword(event.target.value)}
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Re-enter the same password to avoid a locked batch.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <Label>Permission preset</Label>
+                  <RadioGroup
+                    value={permissionPreset}
+                    onValueChange={(value) =>
+                      setPermissionPreset(value as PermissionPreset)
+                    }
                   >
-                    <RadioGroupItem value={value} className="mt-1" />
+                    {Object.entries(permissionPresetMeta).map(([value, meta]) => (
+                      <label
+                        key={value}
+                        className={cn(
+                          "flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition-all duration-200 ease-in-out",
+                          permissionPreset === value
+                            ? "border-primary bg-muted"
+                            : "border-border bg-card hover:border-primary hover:bg-muted",
+                        )}
+                      >
+                        <RadioGroupItem value={value} className="mt-1" />
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium">{meta.label}</p>
+                          <p className="text-sm leading-relaxed text-muted-foreground">
+                            {meta.description}
+                          </p>
+                        </div>
+                      </label>
+                    ))}
+                  </RadioGroup>
+                </div>
+
+                <div className="rounded-2xl border bg-muted/40 p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="rounded-full border bg-background p-2">
+                      <Lock className="size-4 text-primary" />
+                    </div>
                     <div className="space-y-1">
-                      <p className="font-semibold text-slate-950">{meta.label}</p>
-                      <p className="text-sm leading-6 text-[var(--muted-foreground)]">
-                        {meta.description}
+                      <p className="text-sm font-medium">Copying stays disabled</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        Every preset blocks content extraction. Only the print and
+                        edit permissions change.
                       </p>
                     </div>
-                  </label>
-                ))}
-              </RadioGroup>
-            </div>
-
-            <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--surface-muted)] p-4">
-              <div className="flex items-start gap-3">
-                <div className="rounded-full bg-white p-2 shadow-sm">
-                  <Lock className="h-4 w-4 text-[var(--accent)]" />
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <p className="font-semibold text-slate-950">Copying stays blocked</p>
-                  <p className="text-sm leading-6 text-[var(--muted-foreground)]">
-                    Every preset disables content extraction. Only the print and edit
-                    rules change between the three options.
+
+                {error ? (
+                  <Alert variant="destructive">
+                    <AlertTitle>Unable to protect this batch</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                ) : null}
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-sm text-muted-foreground">
+                    <span>Processing progress</span>
+                    <span>{progress}%</span>
+                  </div>
+                  <Progress value={progress} />
+                </div>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full md:w-auto"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting
+                    ? "Protecting PDFs..."
+                    : "Protect PDFs and Download ZIP"}
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-2xl shadow-sm">
+              <CardHeader>
+                <CardTitle>Batch behavior</CardTitle>
+                <CardDescription>
+                  A few simple rules keep the workflow predictable.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="rounded-2xl border bg-background p-4">
+                  <h3 className="text-lg font-medium">One preset for all files</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    The selected permission mode applies to every PDF in the queue so
+                    you can protect a batch quickly.
                   </p>
                 </div>
-              </div>
-            </div>
-
-            {error ? (
-              <Alert variant="destructive">
-                <AlertTitle>Unable to protect this batch</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            ) : null}
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-sm text-[var(--muted-foreground)]">
-                <span>Processing progress</span>
-                <span>{progress}%</span>
-              </div>
-              <Progress value={progress} />
-            </div>
-
-            <Button
-              type="submit"
-              className="h-12 w-full rounded-2xl text-base"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Protecting PDFs..." : "Protect PDFs and Download ZIP"}
-            </Button>
-          </CardContent>
-        </Card>
-      </form>
+                <div className="rounded-2xl border bg-background p-4">
+                  <h3 className="text-lg font-medium">One ZIP download</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Protected PDFs are bundled into a single ZIP to avoid multiple
+                    downloads, especially on mobile devices.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </form>
+      </main>
     </div>
   );
 }
